@@ -10,6 +10,7 @@
   "renamed_from": null,
   "filament_type": "PVA",
   "native_id": null,
+  "storage_key": null,
   "context": {},
   "setting_scopes": {},
   "settings": {
@@ -20,7 +21,7 @@
       "3.0.0": ""
     },
     "compatible_printers_condition": {
-      "3.0.0": "printer_model=~/(COREONE_INDX8T|COREONE_INDX4T)/ and nozzle_diameter[0]!=0.8 and nozzle_diameter[0]!=0.6 and nozzle_diameter[0]!=0.5 and nozzle_high_flow[0]"
+      "3.0.0": "printer_model=~/(COREONE_INDX8T|COREONE_INDX4T|COREONEL_INDX8T|COREONEL_INDX4T)/ and nozzle_diameter[0]==0.4 and nozzle_high_flow[0]"
     },
     "end_filament_gcode": {
       "3.0.0": "\"; Filament-specific end gcode\""
@@ -56,7 +57,7 @@
       "3.0.0": "9"
     },
     "filament_unload_time": {
-      "3.0.0": "3.5"
+      "3.0.0": "4"
     },
     "filament_ramming_parameters": {
       "3.0.0": "\"250 100 39.9677 40.1613 40.2581 40.1613 40.0645| 0.05 39.9548 0.45 40.1484 0.95 40.1484 1.45 40.1484 1.95 40.1484 2.45 40.1484 2.95 40.1484 3.45 40.1484 3.95 40.1484 4.45 40.1484 4.95 40.1484\""
