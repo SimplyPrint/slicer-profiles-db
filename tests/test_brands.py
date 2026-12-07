@@ -12,6 +12,8 @@ from slicer_profiles_db.models import SlicerType
         (SlicerType.CREALITYPRINT, "Qidi"),
         (SlicerType.ELEGOOSLICER, "Qidi"),
         (SlicerType.ANYCUBICSLICER, "Qidi"),
+        (SlicerType.QIDISTUDIO, "Q Series"),
+        (SlicerType.QIDISTUDIO, "X 4 Series"),
         (SlicerType.PRUSASLICER, "QIDITechnology"),
         (SlicerType.SUPERSLICER, "QIDITechnology"),
     ],

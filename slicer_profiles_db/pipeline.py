@@ -32,6 +32,7 @@ from .parsers import (
     KiriMotoParser,
     OrcaSlicerParser,
     PrusaSlicerParser,
+    QIDIStudioParser,
     SuperSlicerParser,
 )
 from .parsers.base import BaseParser
@@ -106,6 +107,7 @@ class ProfilePipeline:
             SlicerType.CURA: CuraParser(),
             SlicerType.ELEGOOSLICER: ElegooSlicerParser(),
             SlicerType.ANYCUBICSLICER: AnycubicSlicerParser(),
+            SlicerType.QIDISTUDIO: QIDIStudioParser(),
             SlicerType.SUPERSLICER: SuperSlicerParser(),
             SlicerType.KIRIMOTO: KiriMotoParser(),
         }

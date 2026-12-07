@@ -59,6 +59,13 @@ _SLICER_OVERRIDES: dict[SlicerType, dict[str, str]] = {
         "flyingbear": "flying bear",
         "custom": "any generic printer",
     },
+    # QIDIStudio ships only QIDI printers, in one vendor directory per series.
+    SlicerType.QIDISTUDIO: {
+        "q series": "qidi",
+        "x 3 series": "qidi",
+        "x 4 series": "qidi",
+        "x 5 series": "qidi",
+    },
     SlicerType.CURA: {
         "prusa3d": "prusa",
         "vivedino, formbot": "vivedino",

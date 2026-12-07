@@ -17,6 +17,7 @@ class SlicerType(str, Enum):
     KIRIMOTO = "kirimoto"
     ELEGOOSLICER = "elegooslicer"
     ANYCUBICSLICER = "anycubicslicer"
+    QIDISTUDIO = "qidistudio"
     SUPERSLICER = "superslicer"
 
 

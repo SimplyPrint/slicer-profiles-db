@@ -136,6 +136,22 @@ DEFAULT_CONFIGS: dict[SlicerType, SourceConfig] = {
             ProfileType.PRINT: "process",
         },
     ),
+    SlicerType.QIDISTUDIO: SourceConfig(
+        slicer=SlicerType.QIDISTUDIO,
+        github_repo="QIDITECH/QIDIStudio",
+        profile_path_in_repo="resources/profiles",
+        # Older releases are tagged "V1.9.7.53".
+        tag_pattern=r"^v2\.",
+        min_version="2.07.02.10",
+        runtime_version_guard=True,
+        complete_releases=True,
+        profile_type_dirs={
+            ProfileType.FILAMENT: "filament",
+            ProfileType.MACHINE: "machine",
+            ProfileType.MACHINE_MODEL: "machine",
+            ProfileType.PRINT: "process",
+        },
+    ),
     SlicerType.SUPERSLICER: SourceConfig(
         slicer=SlicerType.SUPERSLICER,
         github_repo="slic3r/slic3r-profiles",
