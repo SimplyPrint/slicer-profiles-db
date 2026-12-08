@@ -1,0 +1,359 @@
+{
+  "slicer": "qidistudio",
+  "profile_type": "machine",
+  "name": "X-Max 3 0.4 nozzle",
+  "vendor": "X 3 Series",
+  "first_seen": "2.07.02.10",
+  "last_seen": "2.07.02.73",
+  "filament_id": null,
+  "setting_id": "GM001",
+  "renamed_from": null,
+  "filament_type": null,
+  "native_id": null,
+  "storage_key": null,
+  "context": {},
+  "setting_scopes": {},
+  "settings": {
+    "type": {
+      "2.07.02.10": "machine"
+    },
+    "name": {
+      "2.07.02.10": "X-Max 3 0.4 nozzle"
+    },
+    "from": {
+      "2.07.02.10": "system"
+    },
+    "instantiation": {
+      "2.07.02.10": "true"
+    },
+    "printer_technology": {
+      "2.07.02.10": "FFF"
+    },
+    "auxiliary_fan": {
+      "2.07.02.10": "1"
+    },
+    "before_layer_change_gcode": {
+      "2.07.02.10": ""
+    },
+    "change_filament_gcode": {
+      "2.07.02.10": ""
+    },
+    "cooling_filter_enabled": {
+      "2.07.02.10": "0"
+    },
+    "default_print_profile": {
+      "2.07.02.10": "0.20mm Standard @XMax3"
+    },
+    "deretraction_speed": {
+      "2.07.02.10": [
+        "30"
+      ]
+    },
+    "extruder_clearance_height_to_lid": {
+      "2.07.02.10": "118"
+    },
+    "extruder_clearance_height_to_rod": {
+      "2.07.02.10": "30"
+    },
+    "extruder_clearance_radius": {
+      "2.07.02.10": "65"
+    },
+    "extruder_colour": {
+      "2.07.02.10": [
+        "#FCE94F"
+      ]
+    },
+    "extruder_max_nozzle_count": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "extruder_offset": {
+      "2.07.02.10": [
+        "0x0"
+      ]
+    },
+    "gcode_flavor": {
+      "2.07.02.10": "klipper"
+    },
+    "group_algo_with_time": {
+      "2.07.02.10": "0"
+    },
+    "layer_change_gcode": {
+      "2.07.02.10": "G92 E0"
+    },
+    "machine_end_gcode": {
+      "2.07.02.10": "M141 S0\nM104 S0\nM140 S0\nG1 E-3 F1800\nG0 Z{max_layer_z + 3} F600\nG0 X0 Y0 F12000\n{if max_layer_z < max_print_height / 2}G1 Z{max_print_height / 2 + 10} F600{else}G1 Z{min(max_print_height, max_layer_z + 3)}{endif}"
+    },
+    "machine_hotend_change_time": {
+      "2.07.02.10": "0"
+    },
+    "machine_max_acceleration_e": {
+      "2.07.02.10": [
+        "5000"
+      ]
+    },
+    "machine_max_acceleration_extruding": {
+      "2.07.02.10": [
+        "20000",
+        "20000"
+      ]
+    },
+    "machine_max_acceleration_retracting": {
+      "2.07.02.10": [
+        "5000",
+        "5000"
+      ]
+    },
+    "machine_max_acceleration_travel": {
+      "2.07.02.10": [
+        "9000",
+        "9000"
+      ]
+    },
+    "machine_max_acceleration_x": {
+      "2.07.02.10": [
+        "20000"
+      ]
+    },
+    "machine_max_acceleration_y": {
+      "2.07.02.10": [
+        "20000"
+      ]
+    },
+    "machine_max_acceleration_z": {
+      "2.07.02.10": [
+        "500"
+      ]
+    },
+    "machine_max_jerk_e": {
+      "2.07.02.10": [
+        "2"
+      ]
+    },
+    "machine_max_jerk_x": {
+      "2.07.02.10": [
+        "9"
+      ]
+    },
+    "machine_max_jerk_y": {
+      "2.07.02.10": [
+        "9"
+      ]
+    },
+    "machine_max_jerk_z": {
+      "2.07.02.10": [
+        "3"
+      ]
+    },
+    "machine_max_speed_e": {
+      "2.07.02.10": [
+        "30"
+      ]
+    },
+    "machine_max_speed_x": {
+      "2.07.02.10": [
+        "600"
+      ]
+    },
+    "machine_max_speed_y": {
+      "2.07.02.10": [
+        "600"
+      ]
+    },
+    "machine_max_speed_z": {
+      "2.07.02.10": [
+        "10"
+      ]
+    },
+    "machine_min_extruding_rate": {
+      "2.07.02.10": [
+        "0",
+        "0"
+      ]
+    },
+    "machine_min_travel_rate": {
+      "2.07.02.10": [
+        "0",
+        "0"
+      ]
+    },
+    "machine_pause_gcode": {
+      "2.07.02.10": "M0"
+    },
+    "machine_start_gcode": {
+      "2.07.02.10": "PRINT_START\nG28\nM141 S0\nG0 Z50 F600\nM190 S[bed_temperature_initial_layer_single]\nG28 Z\nG29; mesh bed leveling ,comment this code to close it\nG0 X0 Y0 Z50 F6000\nM109 S[nozzle_temperature_initial_layer]\nM106 P3 S255\nM83\nG4 P3000\nT[initial_tool]\nG0 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0)} Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0)} Z5 F6000\nG0 Z[initial_layer_print_height] F600\nG1 E3 F1800\nG1 X{(min(print_bed_max[0], first_layer_print_min[0] + 80))} E{85 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 2} E{2 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0)} E{85 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 85} E{83 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 2} E{2 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 3} E{82 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 12} E{-10 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 E{10 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\n"
+    },
+    "machine_switch_extruder_time": {
+      "2.07.02.10": "0"
+    },
+    "max_layer_height": {
+      "2.07.02.10": [
+        "0.28"
+      ]
+    },
+    "min_layer_height": {
+      "2.07.02.10": [
+        "0.08"
+      ]
+    },
+    "nozzle_diameter": {
+      "2.07.02.10": [
+        "0.4"
+      ]
+    },
+    "nozzle_type": {
+      "2.07.02.10": [
+        "brass"
+      ]
+    },
+    "printable_height": {
+      "2.07.02.10": "315"
+    },
+    "printer_settings_id": {
+      "2.07.02.10": "Qidi"
+    },
+    "printer_structure": {
+      "2.07.02.10": "corexy"
+    },
+    "printer_variant": {
+      "2.07.02.10": "0.4"
+    },
+    "retract_before_wipe": {
+      "2.07.02.10": [
+        "0%"
+      ]
+    },
+    "retract_length_toolchange": {
+      "2.07.02.10": [
+        "2"
+      ]
+    },
+    "retract_restart_extra_toolchange": {
+      "2.07.02.10": [
+        "0"
+      ]
+    },
+    "retract_restart_extra": {
+      "2.07.02.10": [
+        "0"
+      ]
+    },
+    "retract_when_changing_layer": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "retraction_length": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "retraction_minimum_travel": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "retraction_speed": {
+      "2.07.02.10": [
+        "30"
+      ]
+    },
+    "scan_first_layer": {
+      "2.07.02.10": "0"
+    },
+    "silent_mode": {
+      "2.07.02.10": "0"
+    },
+    "single_extruder_multi_material": {
+      "2.07.02.10": "1"
+    },
+    "support_air_filtration": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "support_box_temp_control": {
+      "2.07.02.10": "0"
+    },
+    "support_chamber_temp_control": {
+      "2.07.02.10": "1"
+    },
+    "support_cooling_filter": {
+      "2.07.02.10": "0"
+    },
+    "support_multi_bed_types": {
+      "2.07.02.10": "1"
+    },
+    "thumbnail_size": {
+      "2.07.02.10": [
+        "380x380/QIDI",
+        "210x210/QIDI",
+        "110x110/PNG"
+      ]
+    },
+    "thumbnails_format": {
+      "2.07.02.10": "QIDI"
+    },
+    "wipe": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "z_hop_types": {
+      "2.07.02.10": [
+        "Auto Lift"
+      ]
+    },
+    "z_hop": {
+      "2.07.02.10": [
+        "0.4"
+      ]
+    },
+    "setting_id": {
+      "2.07.02.10": "GM001"
+    },
+    "printer_model": {
+      "2.07.02.10": "X-Max 3"
+    },
+    "default_filament_profile": {
+      "2.07.02.10": [
+        "QIDI PLA Rapido @Qidi X-Max 3 0.4 nozzle"
+      ]
+    },
+    "printable_area": {
+      "2.07.02.10": [
+        "0x0",
+        "325x0",
+        "325x325",
+        "0x325"
+      ]
+    },
+    "retract_lift_below": {
+      "2.07.02.10": [
+        "314"
+      ]
+    },
+    "extruder_clearance_max_radius": {
+      "2.07.02.10": "70"
+    },
+    "fan_direction": {
+      "2.07.02.10": "right"
+    },
+    "machine_max_force_Y": {
+      "2.07.02.60": "0"
+    },
+    "machine_bed_mass_Y": {
+      "2.07.02.60": "0"
+    },
+    "machine_max_printed_mass": {
+      "2.07.02.60": "0"
+    },
+    "support_fast_purge_mode": {
+      "2.07.02.60": "0"
+    },
+    "is_support_bed_leveling_force": {
+      "2.07.02.73": "0"
+    }
+  }
+}

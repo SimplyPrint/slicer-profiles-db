@@ -1,0 +1,380 @@
+{
+  "slicer": "qidistudio",
+  "profile_type": "machine",
+  "name": "Q1 Pro 0.8 nozzle",
+  "vendor": "Q Series",
+  "first_seen": "2.07.02.10",
+  "last_seen": "2.07.02.73",
+  "filament_id": null,
+  "setting_id": "GM008",
+  "renamed_from": null,
+  "filament_type": null,
+  "native_id": null,
+  "storage_key": null,
+  "context": {},
+  "setting_scopes": {},
+  "settings": {
+    "type": {
+      "2.07.02.10": "machine"
+    },
+    "name": {
+      "2.07.02.10": "Q1 Pro 0.8 nozzle"
+    },
+    "from": {
+      "2.07.02.10": "system"
+    },
+    "instantiation": {
+      "2.07.02.10": "true"
+    },
+    "printer_technology": {
+      "2.07.02.10": "FFF"
+    },
+    "auxiliary_fan": {
+      "2.07.02.10": "1"
+    },
+    "before_layer_change_gcode": {
+      "2.07.02.10": ""
+    },
+    "change_filament_gcode": {
+      "2.07.02.10": "G1 E{retraction_distances_when_cut[previous_extruder]} F[old_filament_e_feedrate]"
+    },
+    "cooling_filter_enabled": {
+      "2.07.02.10": "0"
+    },
+    "default_print_profile": {
+      "2.07.02.10": "0.40mm Standard @Q1 Pro 0.8 nozzle"
+    },
+    "deretraction_speed": {
+      "2.07.02.10": [
+        "30"
+      ]
+    },
+    "extruder_clearance_height_to_lid": {
+      "2.07.02.10": "120"
+    },
+    "extruder_clearance_height_to_rod": {
+      "2.07.02.10": "40"
+    },
+    "extruder_clearance_radius": {
+      "2.07.02.10": "65"
+    },
+    "extruder_colour": {
+      "2.07.02.10": [
+        "#FCE94F"
+      ]
+    },
+    "extruder_max_nozzle_count": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "extruder_offset": {
+      "2.07.02.10": [
+        "0x0"
+      ]
+    },
+    "gcode_flavor": {
+      "2.07.02.10": "klipper"
+    },
+    "group_algo_with_time": {
+      "2.07.02.10": "0"
+    },
+    "layer_change_gcode": {
+      "2.07.02.10": "{if timelapse_type == 1} ; timelapse with wipe tower\nG92 E0\nG1 E-[retraction_length] F1800\n{if layer_z + 0.4 > max_print_height}\nG2 Z{max_print_height} I0.86 J0.86 P1 F20000 ; spiral lift a little\n{else}\nG2 Z{layer_z + 0.4} I0.86 J0.86 P1 F20000 ; spiral lift a little\n{endif}\nG1 Y235 F20000\nG1 X97 F20000\n{if layer_z <=25}\nG1 Z25\n{endif}\nG1 Y254 F2000\nG92 E0\nM400\nTIMELAPSE_TAKE_FRAME\nG1 E[retraction_length] F300\nG1 X85 F2000\nG1 X97 F2000\nG1 Y220 F2000\n{if layer_z <=25}\nG1 Z[layer_z]\n{endif}\n{elsif timelapse_type == 0} ; timelapse without wipe tower\nTIMELAPSE_TAKE_FRAME\n{endif}\nG92 E0"
+    },
+    "machine_end_gcode": {
+      "2.07.02.10": "M141 S0\nM104 S0\nM140 S0\nG1 E-3 F1800\n{if max_layer_z + 3 > max_print_height }\nG0 Z{max_print_height} F600\n{else}\nG0 Z{max_layer_z + 3} F600\n{endif}\nG0 X0 Y0 F12000\n{if max_layer_z < max_print_height / 2}G1 Z{max_print_height / 2 + 10} F600{else}G1 Z{min(max_print_height, max_layer_z + 3)}{endif}"
+    },
+    "machine_hotend_change_time": {
+      "2.07.02.10": "0"
+    },
+    "machine_load_filament_time": {
+      "2.07.02.10": "0"
+    },
+    "machine_max_acceleration_e": {
+      "2.07.02.10": [
+        "5000"
+      ]
+    },
+    "machine_max_acceleration_extruding": {
+      "2.07.02.10": [
+        "20000",
+        "20000"
+      ]
+    },
+    "machine_max_acceleration_retracting": {
+      "2.07.02.10": [
+        "5000",
+        "5000"
+      ]
+    },
+    "machine_max_acceleration_travel": {
+      "2.07.02.10": [
+        "9000",
+        "9000"
+      ]
+    },
+    "machine_max_acceleration_x": {
+      "2.07.02.10": [
+        "20000"
+      ]
+    },
+    "machine_max_acceleration_y": {
+      "2.07.02.10": [
+        "20000"
+      ]
+    },
+    "machine_max_acceleration_z": {
+      "2.07.02.10": [
+        "500"
+      ]
+    },
+    "machine_max_jerk_e": {
+      "2.07.02.10": [
+        "2"
+      ]
+    },
+    "machine_max_jerk_x": {
+      "2.07.02.10": [
+        "8"
+      ]
+    },
+    "machine_max_jerk_y": {
+      "2.07.02.10": [
+        "8"
+      ]
+    },
+    "machine_max_jerk_z": {
+      "2.07.02.10": [
+        "3"
+      ]
+    },
+    "machine_max_speed_e": {
+      "2.07.02.10": [
+        "30"
+      ]
+    },
+    "machine_max_speed_x": {
+      "2.07.02.10": [
+        "600"
+      ]
+    },
+    "machine_max_speed_y": {
+      "2.07.02.10": [
+        "600"
+      ]
+    },
+    "machine_max_speed_z": {
+      "2.07.02.10": [
+        "10"
+      ]
+    },
+    "machine_min_extruding_rate": {
+      "2.07.02.10": [
+        "0",
+        "0"
+      ]
+    },
+    "machine_min_travel_rate": {
+      "2.07.02.10": [
+        "0",
+        "0"
+      ]
+    },
+    "machine_pause_gcode": {
+      "2.07.02.10": "M0"
+    },
+    "machine_start_gcode": {
+      "2.07.02.10": "PRINT_START BED=[bed_temperature_initial_layer_single] HOTEND=[nozzle_temperature_initial_layer] CHAMBER=[chamber_temperatures]\nM83\nT[initial_tool]\nM140 S[bed_temperature_initial_layer_single]\nM104 S[nozzle_temperature_initial_layer]\nM141 S[chamber_temperatures]\nG4 P3000\nG0 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0)} Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0)} Z5 F6000\nG0 Z[initial_layer_print_height] F600\nG1 E3 F1800\nG1 X{(min(print_bed_max[0], first_layer_print_min[0] + 80))} E{85 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 2} E{2 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0)} E{85 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1]-5, first_layer_print_min[1] + 80) - 85),0) + 85} E{83 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 2} E{2 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 Y{max((min(print_bed_max[1], first_layer_print_min[1] + 80) - 85),0) + 3} E{82 * 0.5 * initial_layer_print_height * nozzle_diameter[0]} F3000\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 3} Z0\nG1 X{max((min(print_bed_max[0], first_layer_print_min[0] + 80) - 85),0) + 6}\nG1 Z1 F600"
+    },
+    "machine_switch_extruder_time": {
+      "2.07.02.10": "0"
+    },
+    "machine_unload_filament_time": {
+      "2.07.02.10": "0"
+    },
+    "max_layer_height": {
+      "2.07.02.10": [
+        "0.56"
+      ]
+    },
+    "min_layer_height": {
+      "2.07.02.10": [
+        "0.16"
+      ]
+    },
+    "nozzle_diameter": {
+      "2.07.02.10": [
+        "0.8"
+      ]
+    },
+    "nozzle_type": {
+      "2.07.02.10": [
+        "hardened_steel"
+      ]
+    },
+    "printable_height": {
+      "2.07.02.10": "240"
+    },
+    "printer_settings_id": {
+      "2.07.02.10": "Qidi"
+    },
+    "printer_structure": {
+      "2.07.02.10": "corexy"
+    },
+    "printer_variant": {
+      "2.07.02.10": "0.8"
+    },
+    "retract_before_wipe": {
+      "2.07.02.10": [
+        "0%"
+      ]
+    },
+    "retract_length_toolchange": {
+      "2.07.02.10": [
+        "3"
+      ]
+    },
+    "retract_restart_extra_toolchange": {
+      "2.07.02.10": [
+        "0"
+      ]
+    },
+    "retract_restart_extra": {
+      "2.07.02.10": [
+        "0"
+      ]
+    },
+    "retract_when_changing_layer": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "retraction_length": {
+      "2.07.02.10": [
+        "3"
+      ]
+    },
+    "retraction_minimum_travel": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "retraction_speed": {
+      "2.07.02.10": [
+        "30"
+      ]
+    },
+    "scan_first_layer": {
+      "2.07.02.10": "0"
+    },
+    "silent_mode": {
+      "2.07.02.10": "0"
+    },
+    "single_extruder_multi_material": {
+      "2.07.02.10": "1"
+    },
+    "support_air_filtration": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "support_box_temp_control": {
+      "2.07.02.10": "0"
+    },
+    "support_chamber_temp_control": {
+      "2.07.02.10": "1"
+    },
+    "support_cooling_filter": {
+      "2.07.02.10": "0"
+    },
+    "support_multi_bed_types": {
+      "2.07.02.10": "1"
+    },
+    "thumbnail_size": {
+      "2.07.02.10": [
+        "160x160/PNG",
+        "112x112/PNG"
+      ]
+    },
+    "wipe": {
+      "2.07.02.10": [
+        "1"
+      ]
+    },
+    "z_hop_types": {
+      "2.07.02.10": [
+        "Auto Lift"
+      ]
+    },
+    "z_hop": {
+      "2.07.02.10": [
+        "0.4"
+      ]
+    },
+    "setting_id": {
+      "2.07.02.10": "GM008"
+    },
+    "printer_model": {
+      "2.07.02.10": "Q1 Pro"
+    },
+    "bed_exclude_area": {
+      "2.07.02.10": [
+        "25x245",
+        "25x240",
+        "115x240",
+        "115x245",
+        "25x245",
+        "25x245",
+        "25x245",
+        "25x245",
+        "208x245",
+        "208x240",
+        "245x240",
+        "245x245"
+      ]
+    },
+    "default_filament_profile": {
+      "2.07.02.10": [
+        "QIDI PLA Rapido @Qidi Q1 Pro 0.8 nozzle"
+      ]
+    },
+    "extruder_clearance_max_radius": {
+      "2.07.02.10": "70"
+    },
+    "is_support_timelapse": {
+      "2.07.02.10": "1"
+    },
+    "printable_area": {
+      "2.07.02.10": [
+        "0x0",
+        "245x0",
+        "245x245",
+        "0x245"
+      ]
+    },
+    "retract_lift_below": {
+      "2.07.02.10": [
+        "239"
+      ]
+    },
+    "fan_direction": {
+      "2.07.02.10": "right"
+    },
+    "machine_max_force_Y": {
+      "2.07.02.60": "0"
+    },
+    "machine_bed_mass_Y": {
+      "2.07.02.60": "0"
+    },
+    "machine_max_printed_mass": {
+      "2.07.02.60": "0"
+    },
+    "support_fast_purge_mode": {
+      "2.07.02.60": "0"
+    },
+    "is_support_bed_leveling_force": {
+      "2.07.02.73": "0"
+    }
+  }
+}
