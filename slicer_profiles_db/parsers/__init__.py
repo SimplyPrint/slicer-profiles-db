@@ -6,6 +6,7 @@ from .elegooslicer import ElegooSlicerParser
 from .kirimoto import KiriMotoParser
 from .orcaslicer import OrcaSlicerParser
 from .prusaslicer import PrusaSlicerParser
+from .qidistudio import QIDIStudioParser
 from .superslicer import SuperSlicerParser
 
 __all__ = [
@@ -17,5 +18,6 @@ __all__ = [
     "KiriMotoParser",
     "OrcaSlicerParser",
     "PrusaSlicerParser",
+    "QIDIStudioParser",
     "SuperSlicerParser",
 ]

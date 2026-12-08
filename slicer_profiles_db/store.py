@@ -68,6 +68,7 @@ class ProfileStore:
             KiriMotoParser,
             OrcaSlicerParser,
             PrusaSlicerParser,
+            QIDIStudioParser,
             SuperSlicerParser,
         )
 
@@ -79,6 +80,7 @@ class ProfileStore:
             SlicerType.CURA: CuraParser,
             SlicerType.ELEGOOSLICER: ElegooSlicerParser,
             SlicerType.ANYCUBICSLICER: AnycubicSlicerParser,
+            SlicerType.QIDISTUDIO: QIDIStudioParser,
             SlicerType.SUPERSLICER: SuperSlicerParser,
             SlicerType.KIRIMOTO: KiriMotoParser,
         }
