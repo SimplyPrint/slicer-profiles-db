@@ -15,6 +15,7 @@ from .brands import strip_brand_from_name
 # Pre-compiled patterns used by multiple algorithms.
 _MMU_RE = re.compile(r"mmu[0-9]s?")
 _BED_SIZE_RE = re.compile(r"[0-9]+mm3?")
+_TOOL_COUNT_RE = re.compile(r"(?:\s*-\s*|\s+)[0-9]+t\b")
 _VORON_VERSION_RE = re.compile(r"v([0-9])")
 _WHITESPACE_RE = re.compile(r"\s+")
 
@@ -81,6 +82,12 @@ def remove_mmu(sp_name: str, slicer_name: str, brand: str) -> bool:
 
 def remove_input_shaper(sp_name: str, slicer_name: str, brand: str) -> bool:
     return sp_name == slicer_name.replace("input shaper", "").strip()
+
+
+def remove_tool_count(sp_name: str, slicer_name: str, brand: str) -> bool:
+    """A multi-tool configuration ("XL - 5T Input Shaper", "XL+ 2T") is the printer it is built on."""
+    name = re.sub(_TOOL_COUNT_RE, "", slicer_name).replace("input shaper", "")
+    return sp_name == _WHITESPACE_RE.sub(" ", name).strip()
 
 
 def remove_bed_size(sp_name: str, slicer_name: str, brand: str) -> bool:
@@ -160,6 +167,7 @@ CHECK_MODEL_ALGOS: list[Callable[[str, str, str], bool]] = [
     remove_bltouch,
     remove_mmu,
     remove_input_shaper,
+    remove_tool_count,
     remove_bed_size,
     voron_version_convert,
     prusa_split_model_names,
