@@ -234,11 +234,82 @@ def test_machine_name_nozzle_variants_support_native_3_names():
     parser = PrusaSlicerParser()
 
     assert parser._machine_model_name("Prusa MK4S 0.4 HF") == "Prusa MK4S"
-    assert parser._machine_model_name("Prusa XL+ 2T 0.4 HF, 0.6 HF") == "Prusa XL+"
+    assert parser._machine_model_name("Prusa XL+ 2T 0.4 HF, 0.6 HF") == "Prusa XL+ 2T"
+    assert (
+        parser._machine_model_name("Prusa XL+ 2T 0.4 HF", keep_tool_count=False)
+        == "Prusa XL+"
+    )
     assert parser._machine_name_variants("Prusa XL+ 2T 0.4 HF, 0.6 HF") == [
         "0.4",
         "0.6",
     ]
+
+
+def test_mmu_and_tool_count_configs_are_machines_of_their_own(tmp_path):
+    def machine(native_id, name, printer_model, hardware_model, base_model):
+        return {
+            **_record(
+                native_id,
+                name,
+                1,
+                [
+                    {
+                        "printer_model": hardware_model,
+                        "printer_base_model": base_model,
+                    }
+                ],
+            ),
+            "data": {"printer_model": printer_model},
+        }
+
+    bundle = {
+        "schema_version": 1,
+        "format": "prusa-evaluated-profiles",
+        "slicer_version": "3.0.0-alpha12",
+        "machine": [
+            machine(
+                "c1-mmu3",
+                "Prusa CORE One MMU3 0.4",
+                "COREONEMMU3",
+                "COREONE",
+                "COREONE",
+            ),
+            machine("c1", "Prusa CORE One 0.4 HF", "COREONE", "COREONE", "COREONE"),
+            machine(
+                "c1l", "Prusa CORE One L 0.4 HF", "COREONEL", "COREONEL", "COREONE"
+            ),
+            machine("xlp2", "Prusa XL+ 2T 0.4 HF, 0.4 HF", "XLP2T", "XLP", "XL"),
+        ],
+        "process": [],
+        "filament": [],
+    }
+    source = tmp_path / "profile-bundle.json"
+    source.write_text(json.dumps(bundle), encoding="utf-8")
+
+    parsed = list(PrusaSlicerParser().parse_directory(tmp_path))
+
+    models = {
+        profile.native_id: profile
+        for profile in parsed
+        if profile.profile_type == ProfileType.MACHINE_MODEL
+    }
+    assert {model_id: model.name for model_id, model in models.items()} == {
+        "COREONEMMU3": "Prusa CORE One MMU3",
+        "COREONE": "Prusa CORE One",
+        "COREONEL": "Prusa CORE One L",
+        "XLP2T": "Prusa XL+ 2T",
+    }
+    assert models["COREONEMMU3"].context["compatible_printer_models"] == [
+        "COREONEMMU3",
+        "COREONE",
+        "Prusa CORE One MMU3",
+    ]
+    assert "COREONE" not in models["COREONEL"].context["compatible_printer_models"]
+    assert "Prusa XL+" in models["XLP2T"].context["compatible_printer_models"]
+
+    mmu = next(profile for profile in parsed if profile.native_id == "c1-mmu3")
+    assert mmu.context["printer_model"] == "COREONEMMU3"
+    assert mmu.context["hardware_printer_model"] == "COREONE"
 
 
 def test_explicit_version_uses_evaluated_profile_channel(tmp_path, monkeypatch):
