@@ -4,7 +4,7 @@
   "name": "Overture High Speed TPU@COREONE HF0.4@COREONE 0.4",
   "vendor": "PrusaResearch",
   "first_seen": "3.0.0-alpha11",
-  "last_seen": "3.0.0-alpha12",
+  "last_seen": "3.0.0-alpha15",
   "filament_id": null,
   "setting_id": null,
   "renamed_from": null,
@@ -14,7 +14,7 @@
   "context": {
     "format": "prusa-evaluated-profiles",
     "schema_version": 1,
-    "slicer_version": "3.0.0-alpha12",
+    "slicer_version": "3.0.0-alpha15",
     "native_id": "quvBSa5VQCysOwXFv5Wucw",
     "root_id": "Overture High Speed TPU",
     "preset": {
@@ -23,7 +23,9 @@
       "root_id": "Overture High Speed TPU",
       "conditions": [],
       "features": {
-        "$.type": "TPU"
+        "$.type": "TPU",
+        "$.brand.uuid": "fcfcb32b-bb45-5382-8530-b43207990e78",
+        "$.brand.slug": "overture"
       }
     },
     "storage_key": "filament:quvBSa5VQCysOwXFv5Wucw"
@@ -262,6 +264,11 @@
       "3.0.0-alpha11": [
         "Prusa CORE One 0.4 HF",
         "Prusa CORE One L 0.4 HF",
+        "Prusa Signature Oak 0.4 HF"
+      ],
+      "3.0.0-alpha15": [
+        "Prusa CORE One & One+ 0.4 HF",
+        "Prusa CORE One L & L+ 0.4 HF",
         "Prusa Signature Oak 0.4 HF"
       ]
     }
