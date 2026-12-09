@@ -130,6 +130,12 @@ class PrusaSlicerParser(BaseParser):
                     if key in contexts[0]
                 }
             )
+            # The context names the hardware a config runs on, which its MMU and
+            # tool-count configs share; the config's own printer model tells them
+            # apart (COREONE, COREONEMMU3, XL5IS), as it does in 2.x.
+            if data.get("printer_model"):
+                context["hardware_printer_model"] = context.get("printer_model")
+                context["printer_model"] = data["printer_model"]
             data.setdefault("printer_model", contexts[0].get("printer_model"))
 
         storage_key = f"{collection}:{record['native_id']}"
@@ -254,7 +260,8 @@ class PrusaSlicerParser(BaseParser):
             contexts = record.get("contexts", [])
             context = contexts[0] if contexts else {}
             model_id = str(
-                context.get("printer_model")
+                record.get("data", {}).get("printer_model")
+                or context.get("printer_model")
                 or record.get("root_id")
                 or record["native_id"]
             )
@@ -263,7 +270,13 @@ class PrusaSlicerParser(BaseParser):
                 (vendor, model_id),
                 {
                     "name": self._machine_model_name(str(record["name"])),
-                    "base_model": context.get("printer_base_model"),
+                    # Not the base model: a CORE One L is built on a CORE One, but
+                    # it is not one.
+                    "hardware_model": context.get("printer_model"),
+                    # "Prusa XL+ 2T" is still an XL+.
+                    "printer_name": self._machine_model_name(
+                        str(record["name"]), keep_tool_count=False
+                    ),
                     "technology": str(record.get("technology", "")),
                     "variants": set(),
                 },
@@ -282,7 +295,14 @@ class PrusaSlicerParser(BaseParser):
 
         for (vendor, model_id), model in models.items():
             variants = sorted(model["variants"], key=lambda value: float(value))
-            aliases = list(dict.fromkeys(filter(None, (model_id, model["base_model"]))))
+            aliases = list(
+                dict.fromkeys(
+                    filter(
+                        None,
+                        (model_id, model["hardware_model"], model["printer_name"]),
+                    )
+                )
+            )
             storage_key = f"machine_model:{model_id}"
             yield ParsedProfile(
                 slicer=self.slicer_type,
@@ -309,10 +329,11 @@ class PrusaSlicerParser(BaseParser):
             )
 
     @staticmethod
-    def _machine_model_name(machine_name: str) -> str:
+    def _machine_model_name(machine_name: str, keep_tool_count: bool = True) -> str:
         name = re.sub(
-            r"\s+(?:\d+T\s+)?"
-            r"\d+(?:\.\d+)?\s*(?:mm\s*)?(?:HF|high[\s_-]*flow)?"
+            r"\s+"
+            + (r"" if keep_tool_count else r"(?:\d+T\s+)?")
+            + r"\d+(?:\.\d+)?\s*(?:mm\s*)?(?:HF|high[\s_-]*flow)?"
             r"(?:\s*,\s*\d+(?:\.\d+)?\s*(?:mm\s*)?"
             r"(?:HF|high[\s_-]*flow)?)*"
             r"(?:\s+nozzle)?\s*$",
