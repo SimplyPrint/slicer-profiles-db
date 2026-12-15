@@ -4,7 +4,7 @@
   "name": "Generic PETG @Prusa MK4S HF0.8",
   "vendor": "Prusa",
   "first_seen": "2.3.0",
-  "last_seen": "2.5.3",
+  "last_seen": "2.5.4",
   "filament_id": "OFYPdQJh",
   "setting_id": "HSBSswxwznxDClK5",
   "renamed_from": "Prusa Generic PETG @MK4S HF0.8",
@@ -166,6 +166,9 @@
       ],
       "2.5.0": [
         "37"
+      ],
+      "2.5.4": [
+        "34"
       ]
     },
     "filament_minimal_purge_on_wipe_tower": {
@@ -270,7 +273,8 @@
     },
     "nozzle_temperature_initial_layer": {
       "2.3.0": "240",
-      "2.5.0": "240"
+      "2.5.0": "240",
+      "2.5.4": "245"
     },
     "full_fan_speed_layer": {
       "2.3.0": "5",
@@ -302,6 +306,9 @@
       ],
       "2.5.0": [
         "M572 S{if nozzle_diameter[0]==0.4}0.05{elsif nozzle_diameter[0]==0.5}0.044{elsif nozzle_diameter[0]==0.6}0.035{elsif nozzle_diameter[0]==0.8}0.022{elsif nozzle_diameter[0]==0.25}0.18{elsif nozzle_diameter[0]==0.3}0.1{else}0{endif} ; Filament gcode\n\nM142 S36 ; set heatbreak target temp"
+      ],
+      "2.5.4": [
+        "M572 S{if nozzle_diameter[filament_extruder_id]==0.4}0.047{elsif nozzle_diameter[filament_extruder_id]==0.5}0.042{elsif nozzle_diameter[filament_extruder_id]==0.6}0.033{elsif nozzle_diameter[filament_extruder_id]==0.8}0.021{elsif nozzle_diameter[filament_extruder_id]==0.25}0.17{elsif nozzle_diameter[filament_extruder_id]==0.3}0.09{else}0{endif} ; Filament gcode\n\nM142 S36 ; set heatbreak target temp"
       ]
     },
     "nozzle_temperature": {
@@ -420,6 +427,12 @@
       "2.5.3": [
         "26.5"
       ]
+    },
+    "textured_plate_temp": {
+      "2.5.4": "90"
+    },
+    "textured_plate_temp_initial_layer": {
+      "2.5.4": "85"
     }
   }
 }

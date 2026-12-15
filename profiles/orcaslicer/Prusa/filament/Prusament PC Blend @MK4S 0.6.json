@@ -4,7 +4,7 @@
   "name": "Prusament PC Blend @MK4S 0.6",
   "vendor": "Prusa",
   "first_seen": "2.5.0",
-  "last_seen": "2.5.3",
+  "last_seen": "2.5.4",
   "filament_id": "OFvDbkFq",
   "setting_id": "xDACbSXabUy8mLgz",
   "renamed_from": null,
@@ -88,7 +88,8 @@
       ]
     },
     "fan_cooling_layer_time": {
-      "2.5.0": "20"
+      "2.5.0": "20",
+      "2.5.4": "30"
     },
     "filament_cost": {
       "2.5.0": [
@@ -113,6 +114,9 @@
     "filament_max_volumetric_speed": {
       "2.5.0": [
         "8"
+      ],
+      "2.5.4": [
+        "15"
       ]
     },
     "filament_minimal_purge_on_wipe_tower": {
@@ -141,6 +145,9 @@
     "filament_z_hop": {
       "2.5.0": [
         "nil"
+      ],
+      "2.5.4": [
+        "0.2"
       ]
     },
     "filament_retract_restart_extra": {
@@ -199,10 +206,12 @@
       ]
     },
     "fan_max_speed": {
-      "2.5.0": "12"
+      "2.5.0": "12",
+      "2.5.4": "15"
     },
     "fan_min_speed": {
-      "2.5.0": "12"
+      "2.5.0": "12",
+      "2.5.4": "15"
     },
     "slow_down_min_speed": {
       "2.5.0": "15"
@@ -213,6 +222,9 @@
     "filament_start_gcode": {
       "2.5.0": [
         "M900 K{if nozzle_diameter[filament_extruder_id]==0.4}0.04{elsif nozzle_diameter[filament_extruder_id]==0.25}0.1{elsif nozzle_diameter[filament_extruder_id]==0.3}0.06{elsif nozzle_diameter[filament_extruder_id]==0.35}0.05{elsif nozzle_diameter[filament_extruder_id]==0.5}0.03{elsif nozzle_diameter[filament_extruder_id]==0.6}0.02{elsif nozzle_diameter[filament_extruder_id]==0.8}0.01{else}0{endif} ; Filament gcode\n\n{if printer_notes=~/.*(MK4IS|XLIS|MK4S|MK3.9S).*/}\nM572 S{if nozzle_diameter[filament_extruder_id]==0.4}0.02{elsif nozzle_diameter[filament_extruder_id]==0.5}0.018{elsif nozzle_diameter[filament_extruder_id]==0.6}0.012{elsif nozzle_diameter[filament_extruder_id]==0.8}0.01{elsif nozzle_diameter[filament_extruder_id]==0.25}0.09{elsif nozzle_diameter[filament_extruder_id]==0.3}0.065{else}0{endif} ; Filament gcode\n{endif}\n\nM142 S40 ; set heatbreak target temp"
+      ],
+      "2.5.4": [
+        "{if printer_notes!~/.*(MK4IS|XLIS|MK4S|MK3.9S|COREONE).*/}\nM900 K{if nozzle_diameter[filament_extruder_id]==0.4}0.07{elsif nozzle_diameter[filament_extruder_id]==0.3}0.09{elsif nozzle_diameter[filament_extruder_id]==0.35}0.08{elsif nozzle_diameter[filament_extruder_id]==0.6}0.04{elsif nozzle_diameter[filament_extruder_id]==0.5}0.05{elsif nozzle_diameter[filament_extruder_id]==0.8}0.02{else}0{endif} ; Legacy LA\n{else}\nM572 S{if nozzle_diameter[filament_extruder_id]==0.4}0.05{elsif nozzle_diameter[filament_extruder_id]==0.5}0.035{elsif nozzle_diameter[filament_extruder_id]==0.6}0.025{elsif nozzle_diameter[filament_extruder_id]==0.8}0.016{elsif nozzle_diameter[filament_extruder_id]==0.25}0.14{elsif nozzle_diameter[filament_extruder_id]==0.3}0.09{else}0{endif} ; Pressure advance\n{endif}\n\nM142 S45 ; set heatbreak target temp"
       ]
     },
     "nozzle_temperature": {
@@ -311,6 +323,16 @@
     "filament_stamping_loading_speed": {
       "2.5.3": [
         "26.5"
+      ]
+    },
+    "textured_plate_temp": {
+      "2.5.4": [
+        "115"
+      ]
+    },
+    "textured_plate_temp_initial_layer": {
+      "2.5.4": [
+        "110"
       ]
     }
   }

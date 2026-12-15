@@ -4,7 +4,7 @@
   "name": "Prusa MK4S MMU3 HF0.4 nozzle",
   "vendor": "Prusa",
   "first_seen": "2.5.3",
-  "last_seen": "2.5.3",
+  "last_seen": "2.5.4",
   "filament_id": null,
   "setting_id": "JKjiaGNzfFHg5cq7",
   "renamed_from": null,
@@ -246,7 +246,8 @@
       "2.5.3": ";AFTER_LAYER_CHANGE\n;[layer_z]\n{if ! spiral_mode}M74 W[extruded_weight_total]{endif}\n"
     },
     "machine_pause_gcode": {
-      "2.5.3": "M400 U1\n"
+      "2.5.3": "M400 U1\n",
+      "2.5.4": "M601\n"
     },
     "wipe": {
       "2.5.3": [
@@ -290,10 +291,12 @@
       "2.5.3": "0"
     },
     "machine_load_filament_time": {
-      "2.5.3": "0"
+      "2.5.3": "0",
+      "2.5.4": "10.5"
     },
     "machine_unload_filament_time": {
-      "2.5.3": "0"
+      "2.5.3": "0",
+      "2.5.4": "8.5"
     },
     "nozzle_type": {
       "2.5.3": [
@@ -304,7 +307,8 @@
       "2.5.3": "0"
     },
     "thumbnails": {
-      "2.5.3": "16x16/QOI,313x173/QOI,440x240/QOI"
+      "2.5.3": "16x16/QOI,313x173/QOI,440x240/QOI",
+      "2.5.4": "16x16/QOI,313x173/QOI,480x240/QOI,380x285/PNG"
     },
     "filament_change_lift_type": {
       "2.5.3": "Normal Lift"
@@ -312,6 +316,9 @@
     "z_hop_types": {
       "2.5.3": [
         "Normal Lift"
+      ],
+      "2.5.4": [
+        "Slope Lift"
       ]
     },
     "retract_lift_above": {

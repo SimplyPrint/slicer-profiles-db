@@ -4,7 +4,7 @@
   "name": "Generic PLA @Prusa MK4S 0.8",
   "vendor": "Prusa",
   "first_seen": "2.3.0",
-  "last_seen": "2.5.3",
+  "last_seen": "2.5.4",
   "filament_id": "OFDSrzZ8",
   "setting_id": "6fyFsevbPLYfgZRb",
   "renamed_from": "Prusa Generic PLA @MK4S 0.8",
@@ -334,6 +334,9 @@
       ],
       "2.5.0": [
         "M900 K{if nozzle_diameter[filament_extruder_id]==0.4}0.05{elsif nozzle_diameter[filament_extruder_id]==0.25}0.14{elsif nozzle_diameter[filament_extruder_id]==0.3}0.07{elsif nozzle_diameter[filament_extruder_id]==0.35}0.06{elsif nozzle_diameter[filament_extruder_id]==0.6}0.03{elsif nozzle_diameter[filament_extruder_id]==0.5}0.035{elsif nozzle_diameter[filament_extruder_id]==0.8}0.015{else}0{endif} ; Filament gcode\n\n{if printer_notes=~/.*(MK4IS|XLIS|MK4S|MK3.9S).*/}\nM572 S{if nozzle_diameter[filament_extruder_id]==0.4}0.036{elsif nozzle_diameter[filament_extruder_id]==0.5}0.025{elsif nozzle_diameter[filament_extruder_id]==0.6}0.02{elsif nozzle_diameter[filament_extruder_id]==0.8}0.014{elsif nozzle_diameter[filament_extruder_id]==0.25}0.12{elsif nozzle_diameter[filament_extruder_id]==0.3}0.08{else}0{endif} ; Filament gcode\n{endif}\n\nM142 S36 ; set heatbreak target temp"
+      ],
+      "2.5.4": [
+        "M572 S{if nozzle_diameter[filament_extruder_id]==0.4}0.03{elsif nozzle_diameter[filament_extruder_id]==0.5}0.022{elsif nozzle_diameter[filament_extruder_id]==0.6}0.019{elsif nozzle_diameter[filament_extruder_id]==0.8}0.013{elsif nozzle_diameter[filament_extruder_id]==0.25}0.1{elsif nozzle_diameter[filament_extruder_id]==0.3}0.07{else}0{endif} ; Filament gcode\n\nM142 S36 ; set heatbreak target temp"
       ]
     },
     "nozzle_temperature": {
@@ -459,6 +462,16 @@
     "filament_stamping_loading_speed": {
       "2.5.3": [
         "29"
+      ]
+    },
+    "textured_plate_temp": {
+      "2.5.4": [
+        "60"
+      ]
+    },
+    "textured_plate_temp_initial_layer": {
+      "2.5.4": [
+        "60"
       ]
     }
   }
