@@ -1,0 +1,299 @@
+{
+  "slicer": "orcaslicer",
+  "profile_type": "machine",
+  "name": "Namma ANA 600X 0.6 nozzle - COPY MODE",
+  "vendor": "Namma",
+  "first_seen": "2.5.5",
+  "last_seen": "2.5.5",
+  "filament_id": null,
+  "setting_id": "eIJSTk0RWQNTobOj",
+  "renamed_from": null,
+  "filament_type": null,
+  "native_id": null,
+  "storage_key": null,
+  "context": {},
+  "setting_scopes": {},
+  "settings": {
+    "type": {
+      "2.5.5": "machine"
+    },
+    "name": {
+      "2.5.5": "Namma ANA 600X 0.6 nozzle - COPY MODE"
+    },
+    "from": {
+      "2.5.5": "system"
+    },
+    "instantiation": {
+      "2.5.5": "true"
+    },
+    "gcode_flavor": {
+      "2.5.5": "reprapfirmware"
+    },
+    "nozzle_type": {
+      "2.5.5": "hardened_steel"
+    },
+    "machine_start_gcode": {
+      "2.5.5": "M220 S100\nG92 E0\nM140 S[first_layer_bed_temperature] ; set bed temp\n\nG10 P0 S{nozzle_temperature_initial_layer[0]}\nG10 P1 S{nozzle_temperature_initial_layer[0]}\n\nM98 P\"0:/sys/start_print_ANA.g\" T2 X{first_layer_print_min[0]} Y{first_layer_print_min[1]} C{chamber_minimal_temperature[0]} D{nozzle_diameter[0]} F{nozzle_diameter[0]}{if filament_notes[0] != \"\"} K\"{filament_notes[0]}\" L\"{filament_notes[0]}\"{endif}\nM572 D1 S{pressure_advance[0]}"
+    },
+    "machine_end_gcode": {
+      "2.5.5": ""
+    },
+    "emit_machine_limits_to_gcode": {
+      "2.5.5": "0"
+    },
+    "extruder_colour": {
+      "2.5.5": [
+        "#018001",
+        "#FF6D00"
+      ]
+    },
+    "extruder_offset": {
+      "2.5.5": [
+        "0x0",
+        "0x0"
+      ]
+    },
+    "machine_max_acceleration_e": {
+      "2.5.5": [
+        "6000",
+        "6000"
+      ]
+    },
+    "machine_max_acceleration_extruding": {
+      "2.5.5": [
+        "7000",
+        "7000"
+      ]
+    },
+    "machine_max_acceleration_retracting": {
+      "2.5.5": [
+        "7000",
+        "7000"
+      ]
+    },
+    "machine_max_acceleration_travel": {
+      "2.5.5": [
+        "7000",
+        "7000"
+      ]
+    },
+    "machine_max_acceleration_x": {
+      "2.5.5": [
+        "7000",
+        "7000"
+      ]
+    },
+    "machine_max_acceleration_y": {
+      "2.5.5": [
+        "7000",
+        "7000"
+      ]
+    },
+    "machine_max_acceleration_z": {
+      "2.5.5": [
+        "500",
+        "500"
+      ]
+    },
+    "machine_max_jerk_e": {
+      "2.5.5": [
+        "9",
+        "9"
+      ]
+    },
+    "machine_max_jerk_x": {
+      "2.5.5": [
+        "9",
+        "9"
+      ]
+    },
+    "machine_max_jerk_y": {
+      "2.5.5": [
+        "9",
+        "9"
+      ]
+    },
+    "machine_max_jerk_z": {
+      "2.5.5": [
+        "1",
+        "1"
+      ]
+    },
+    "machine_max_junction_deviation": {
+      "2.5.5": [
+        "0",
+        "0"
+      ]
+    },
+    "machine_max_speed_e": {
+      "2.5.5": [
+        "60",
+        "60"
+      ]
+    },
+    "machine_max_speed_x": {
+      "2.5.5": [
+        "500",
+        "500"
+      ]
+    },
+    "machine_max_speed_y": {
+      "2.5.5": [
+        "500",
+        "500"
+      ]
+    },
+    "machine_max_speed_z": {
+      "2.5.5": [
+        "10",
+        "10"
+      ]
+    },
+    "machine_min_extruding_rate": {
+      "2.5.5": [
+        "0",
+        "0"
+      ]
+    },
+    "machine_min_travel_rate": {
+      "2.5.5": [
+        "0",
+        "0"
+      ]
+    },
+    "max_layer_height": {
+      "2.5.5": [
+        "0.48"
+      ]
+    },
+    "min_layer_height": {
+      "2.5.5": [
+        "0.08"
+      ]
+    },
+    "printable_height": {
+      "2.5.5": "600"
+    },
+    "extruder_clearance_radius": {
+      "2.5.5": "75"
+    },
+    "extruder_clearance_height_to_rod": {
+      "2.5.5": "35"
+    },
+    "extruder_clearance_height_to_lid": {
+      "2.5.5": "250"
+    },
+    "nozzle_diameter": {
+      "2.5.5": [
+        "0.6"
+      ]
+    },
+    "printer_settings_id": {
+      "2.5.5": ""
+    },
+    "printer_technology": {
+      "2.5.5": "FFF"
+    },
+    "printer_variant": {
+      "2.5.5": "0.6"
+    },
+    "retraction_minimum_travel": {
+      "2.5.5": [
+        "1"
+      ]
+    },
+    "retract_before_wipe": {
+      "2.5.5": [
+        "70%"
+      ]
+    },
+    "retract_when_changing_layer": {
+      "2.5.5": [
+        "1"
+      ]
+    },
+    "retraction_length": {
+      "2.5.5": [
+        "0.8"
+      ]
+    },
+    "retract_length_toolchange": {
+      "2.5.5": [
+        "2"
+      ]
+    },
+    "z_hop": {
+      "2.5.5": [
+        "0.4"
+      ]
+    },
+    "retract_restart_extra": {
+      "2.5.5": [
+        "0"
+      ]
+    },
+    "retract_restart_extra_toolchange": {
+      "2.5.5": [
+        "0"
+      ]
+    },
+    "retraction_speed": {
+      "2.5.5": [
+        "35"
+      ]
+    },
+    "deretraction_speed": {
+      "2.5.5": [
+        "35"
+      ]
+    },
+    "single_extruder_multi_material": {
+      "2.5.5": "0"
+    },
+    "machine_tool_change_time": {
+      "2.5.5": "20"
+    },
+    "change_filament_gcode": {
+      "2.5.5": "T{next_extruder}\nG92 E0"
+    },
+    "before_layer_change_gcode": {
+      "2.5.5": ";BEFORE_LAYER_CHANGE\n;[layer_z]\nG92 E0\n"
+    },
+    "layer_change_gcode": {
+      "2.5.5": ";AFTER_LAYER_CHANGE\n;[layer_z]\nG92 E0"
+    },
+    "machine_pause_gcode": {
+      "2.5.5": "M226"
+    },
+    "wipe": {
+      "2.5.5": [
+        "1"
+      ]
+    },
+    "z_hop_types": {
+      "2.5.5": "Auto Lift"
+    },
+    "setting_id": {
+      "2.5.5": "eIJSTk0RWQNTobOj"
+    },
+    "printer_model": {
+      "2.5.5": "Namma ANA 600X COPY MODE"
+    },
+    "default_filament_profile": {
+      "2.5.5": [
+        "Namma N-ABS @Namma ANA 600X 0.6 nozzle"
+      ]
+    },
+    "default_print_profile": {
+      "2.5.5": "0.24mm Standard @Namma ANA 600X 0.6 nozzle"
+    },
+    "printable_area": {
+      "2.5.5": [
+        "0x0",
+        "295x0",
+        "295x600",
+        "0x600"
+      ]
+    }
+  }
+}
